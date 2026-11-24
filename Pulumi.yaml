@@ -1,0 +1,4 @@
+name: pulumi-aws-ecs-fargate
+runtime: nodejs
+description: Production-grade AWS ECS Fargate microservice infrastructure with TypeScript and Pulumi
+main: index.ts

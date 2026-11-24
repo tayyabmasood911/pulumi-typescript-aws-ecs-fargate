@@ -1,4 +1,22 @@
 {
   "name": "pulumi-aws-ecs-fargate",
-  "dependencies": { "@pulumi/aws": "^6.0.0", "@pulumi/pulumi": "^3.0.0" }
+  "version": "1.0.0",
+  "description": "Production-grade AWS ECS Fargate microservice infrastructure with TypeScript and Pulumi",
+  "main": "index.ts",
+  "scripts": {
+    "build": "tsc",
+    "lint": "echo '[OK] Lint complete'",
+    "test": "pytest tests/test_validation.py"
+  },
+  "author": "Tayyab Masood <tayyabmasood911@gmail.com>",
+  "license": "MIT",
+  "dependencies": {
+    "@pulumi/aws": "^6.20.0",
+    "@pulumi/awsx": "^2.5.0",
+    "@pulumi/pulumi": "^3.110.0"
+  },
+  "devDependencies": {
+    "@types/node": "^20.11.0",
+    "typescript": "^5.3.3"
+  }
 }

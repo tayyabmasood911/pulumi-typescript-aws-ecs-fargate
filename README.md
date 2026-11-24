@@ -1,128 +1,183 @@
-# :rocket: Pulumi Typescript Aws Ecs Fargate
+# ⚡ Pulumi TypeScript AWS ECS Fargate Enterprise Microservice
 
 <div align="center">
 
 [![Status](https://img.shields.io/badge/status-production--ready-brightgreen?style=for-the-badge&logo=git)]()
-[![Domain](https://img.shields.io/badge/domain-Cloud--Architecture--and--IaC-blueviolet?style=for-the-badge)]()
+[![Domain](https://img.shields.io/badge/domain-Serverless--Containers--%26--IaC-blueviolet?style=for-the-badge)]()
+[![Pulumi](https://img.shields.io/badge/Pulumi-TypeScript-8b5cf6?style=for-the-badge&logo=pulumi)](https://www.pulumi.com)
+[![AWS ECS Fargate](https://img.shields.io/badge/AWS-ECS%20Fargate-FF9900?style=for-the-badge&logo=amazon-aws)](https://aws.amazon.com/fargate/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg?style=for-the-badge)](LICENSE)
-[![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg?style=for-the-badge&logo=github)](https://github.com/T9113/pulumi-typescript-aws-ecs-fargate/pulls)
 [![Security Hardened](https://img.shields.io/badge/security-hardened-red?style=for-the-badge&logo=shield)]()
+
+**Engineered by [Tayyab Masood](https://github.com/tayyabmasood911)**  
+*Cloud Solutions Architect & DevOps Platform Engineer*
 
 </div>
 
 ---
 
-## :memo: Executive Summary
+## 📋 Executive Overview
 
-**Pulumi Typescript Aws Ecs Fargate** is an enterprise-grade production engineering implementation designed for mission-critical deployments. Built to meet stringent requirements for **99.99% availability**, zero-trust security boundaries, automated resilience, and seamless CI/CD delivery.
+**pulumi-typescript-aws-ecs-fargate** delivers an enterprise-grade, serverless container platform engineered in TypeScript using Pulumi. By abstracting modern containerized infrastructure into clean, reusable object-oriented components, this repository provisions a multi-AZ AWS ECS Fargate cluster with an Application Load Balancer (ALB), multi-layer security group chaining, CloudWatch Container Insights telemetry, and automated dual-metric Target Tracking Autoscaling.
 
-Key operational outcomes:
-- **Resilience:** Multi-zone high availability with automated fault detection and recovery.
-- **Scalability:** Elastic horizontal scaling responsive to real-time workload demand.
-- **Security:** Strict adherence to least-privilege RBAC, encrypted communications, and zero committed secrets.
-- **Maintainability:** Modular, declarative configuration aligned with cloud-native industry standards.
+### Key Architectural Tenets
+- **Serverless Compute (Zero EC2 Overhead):** AWS Fargate completely removes node management, kernel patching, and AMI maintenance burdens.
+- **Strict Private Isolation:** ECS tasks run exclusively in private isolated subnets with no public IPs. Ingress is restricted via security group references exclusively from the ALB.
+- **High-Velocity TypeScript IaC:** Strong typing, compile-time validation, IDE autocomplete, and modular Pulumi ComponentResources (`FargateMicroservice`).
+- **Resilient Elastic Autoscaling:** Automated horizontal scaling based on CloudWatch CPU and Memory utilization thresholds with configurable scale-in and scale-out cooldowns.
 
 ---
 
-## :building_construction: System Architecture
+## 🏛️ Architecture Blueprint
 
-```text
-+-------------------------------------------------------------------------------+
-|                       Pulumi Typescript Aws Ecs Fargate Architecture Blueprint                    |
-|                                                                               |
-|   [Client Ingress] ===> [API Gateway / Traffic Router (TLS 1.3 / mTLS)]       |
-|                                     |                                         |
-|                                     v                                         |
-|                         [Core Workload Cluster]                               |
-|                         (Multi-Replica / Multi-AZ)                            |
-|                                     |                                         |
-|                 +-------------------+-------------------+                     |
-|                 |                                       |                     |
-|                 v                                       v                     |
-|     [Persistence & Storage Layer]           [Observability & Telemetry Engine]|
-|      (Encrypted at Rest / KMS)              (Prometheus / OTLP / OpenSearch)  |
-+-------------------------------------------------------------------------------+
+The diagram below illustrates the network boundary, ALB ingress, private task distribution across availability zones, and security governance:
+
+![Architecture Blueprint](docs/architecture.svg)
+
+---
+
+## 🚀 Key Features
+
+| Capability | Specification | Architectural Value |
+| :--- | :--- | :--- |
+| **Serverless Orchestration** | AWS ECS Fargate (`awsvpc` network mode) | Eliminates EC2 cluster maintenance and guarantees dedicated microVM isolation |
+| **Multi-AZ Ingress** | Dual-subnet Application Load Balancer | High-availability HTTP/HTTPS traffic balancing with automatic health checking |
+| **Zero-Trust Security Chaining** | Security Group Reference Ingress | Container ports are reachable strictly from the ALB security group ID |
+| **Target Tracking AutoScaling** | AWS Application Auto Scaling (70% CPU / 70% RAM) | Dynamic scaling between 2 and 10 container tasks based on real-time traffic |
+| **Observability & Logging** | AWS CloudWatch Logs + Container Insights | Deep diagnostics, per-container metric breakdown, and centralized log capture |
+| **Deployment Circuit Breaker** | ECS Rolling Update with Auto-Rollback | Automatically reverts deployments if new tasks fail health checks |
+
+---
+
+## 📂 Repository Structure
+
+```tree
+pulumi-typescript-aws-ecs-fargate/
+├── .github/
+│   └── workflows/
+│       └── ci.yml                 # Automated TypeScript build and test workflow
+├── config/
+│   └── production.env.example     # Configuration environment template
+├── docs/
+│   └── architecture.svg           # High-clarity vector architecture visual (White theme)
+├── scripts/
+│   └── healthcheck.sh             # Runtime healthcheck automation
+├── tests/
+│   └── test_validation.py         # Automated pytest test validation suite
+├── .gitattributes                 # Git line endings and linguist configurations
+├── LICENSE                        # MIT License
+├── Makefile                       # Developer lifecycle command targets
+├── Pulumi.yaml                    # Pulumi project metadata definition
+├── Pulumi.dev.yaml.example        # Sample stack configuration file
+├── config.ts                      # Strongly typed stack configuration parser
+├── index.ts                       # Core stack entrypoint (VPC, ALB, Cluster)
+├── package.json                   # Modern Node.js dependencies and scripts
+├── service.ts                     # Reusable FargateMicroservice ComponentResource
+├── tsconfig.json                  # TypeScript compiler options
+└── README.md                      # Comprehensive production documentation
 ```
 
 ---
 
-## :sparkles: Key Enterprise Capabilities
-
-- :zap: **High Availability & Fault Tolerance:** Eliminates single points of failure via multi-node redundancy and health check probes.
-- :shield: **Zero-Trust Security Posture:** Enforces non-root runtime environments, ephemeral credentials, and automated vulnerability scanning.
-- :chart_with_upwards_trend: **Elastic Autoscaling:** Dynamic resource provisioning based on custom throughput, memory pressure, and queue depth.
-- :mag: **Full-Stack Observability:** Standardized structured telemetry, metrics instrumentation, and distributed request tracing.
-- :package: **GitOps & CI/CD Automation:** Infrastructure and configuration managed declaratively with automated testing and continuous deployment.
-
----
-
-## :file_folder: Repository Directory Structure
-
-```text
-.
-|-- config/              # Declarative configuration and environment definitions
-|-- src/                 # Production source code and manifests
-|-- scripts/             # Operational automation, setup, and maintenance scripts
-|-- tests/               # Comprehensive validation and unit test suites
-|-- LICENSE              # MIT Open Source License
-`-- README.md            # Enterprise architectural documentation
-```
-
----
-
-## :zap: Quick Start & Deployment
+## ⚡ Quick Start Guide
 
 ### Prerequisites
-- Git `>= 2.40`
-- Docker Engine `>= 24.0` / Cloud CLI (AWS / GCP / Azure / Kubernetes)
+- [Node.js](https://nodejs.org/) (`>= 18.x`) and `npm`
+- [Pulumi CLI](https://www.pulumi.com/docs/get-started/install/) (`>= 3.100.0`)
+- AWS CLI configured with active credentials:
+  ```bash
+  aws sts get-caller-identity
+  ```
 
-### Deployment Steps
+### Step 1: Clone Repository
 ```bash
-# 1. Clone the repository
-git clone https://github.com/T9113/pulumi-typescript-aws-ecs-fargate.git
+git clone https://github.com/tayyabmasood911/pulumi-typescript-aws-ecs-fargate.git
 cd pulumi-typescript-aws-ecs-fargate
+```
 
-# 2. Inspect and configure environment parameters
-cp config/example.env config/.env
+### Step 2: Install Node Dependencies
+```bash
+npm install
+```
 
-# 3. Validate configurations and syntax
-# Run linters, dry-run validations, or unit test suites
+### Step 3: Initialize Stack
+```bash
+pulumi stack init dev
+cp Pulumi.dev.yaml.example Pulumi.dev.yaml
+```
 
-# 4. Deploy workloads / infrastructure
-# Execute deployment manifests or container runtime
+### Step 4: Preview Stack Changes
+```bash
+pulumi preview
+```
+
+### Step 5: Deploy to AWS
+```bash
+pulumi up --yes
+```
+
+Upon completion, Pulumi exports the public ALB URL:
+```bash
+Outputs:
+  albUrl: "http://alb-production-xxxx.us-east-1.elb.amazonaws.com"
 ```
 
 ---
 
-## :gear: Configuration Reference
+## ⚙️ Configuration Reference
 
-| Parameter | Type | Default | Description |
+| Key | Type | Default | Description |
 | :--- | :--- | :--- | :--- |
-| `ENVIRONMENT` | string | `production` | Deployment environment target (`staging`, `production`) |
-| `LOG_LEVEL` | string | `info` | Structured logging verbosity (`debug`, `info`, `warn`, `error`) |
-| `METRICS_ENABLED` | boolean | `true` | Enables real-time Prometheus / OpenTelemetry telemetry export |
-| `TLS_MIN_VERSION` | string | `TLSv1.3` | Minimum allowable TLS protocol version for network traffic |
+| `environment` | `string` | `"production"` | Deployment environment name |
+| `containerImage` | `string` | `"nginx:alpine"` | OCI container image to deploy |
+| `containerPort` | `number` | `8080` | Port exposed by application container |
+| `cpu` | `number` | `512` | Fargate vCPU allocation (256, 512, 1024, 2048) |
+| `memory` | `number` | `1024` | Fargate memory allocation in MB |
+| `desiredCount` | `number` | `2` | Initial baseline task replica count |
+| `minCapacity` | `number` | `2` | Minimum task replica count for autoscaling |
+| `maxCapacity` | `number` | `10` | Maximum task replica count for autoscaling |
+| `targetCpuUtilization` | `number` | `70` | Target tracking metric threshold for CPU (%) |
 
 ---
 
-## :lock: Security, Compliance & Governance
+## 🧪 Verification & Automated Testing
 
-1. **Least-Privilege Execution:** Services run under restricted service accounts with zero root permissions.
-2. **Encrypted Data In-Flight & At-Rest:** AES-256 / KMS envelope encryption for persistent state and TLS 1.3 for network transport.
-3. **Automated Supply Chain Security:** All dependencies and container images verified against CVE databases using Trivy and Semgrep.
-4. **Zero-Secret Guarantee:** No hardcoded tokens, passwords, or private keys exist in this codebase.
+Run the validation suite via `make` or `pytest`:
+
+```bash
+# Execute unit and structure tests
+make test
+
+# Or run pytest directly
+pytest tests/test_validation.py -v
+```
+
+### Healthcheck Script
+Verify environment readiness:
+```bash
+bash scripts/healthcheck.sh
+```
 
 ---
 
-## :bust_in_silhouette: Author & Maintainer
+## 🔒 Security & Least-Privilege Controls
 
-**Tayyab Masood**  
-Cloud Solutions Architect & Senior DevOps Engineer  
-- :globe_with_meridians: **GitHub:** [@T9113](https://github.com/T9113)  
-- :scroll: **Certification:** AWS Certified Solutions Architect - Associate  
+1. **Role Separation:** Execution Role manages infrastructure actions (ECR pull, CloudWatch log streams) while Task Role only receives application-level permissions.
+2. **Private Network Subnets:** Fargate tasks never receive public IPv4 addresses; all egress traffic routes via AWS NAT Gateways.
+3. **Defense-in-Depth Security Groups:** Inbound access to tasks is strictly bounded to the Application Load Balancer security group ID.
+4. **Responsible Disclosure:** For vulnerability reporting, refer to [SECURITY.md](SECURITY.md).
 
 ---
 
-## :page_facing_up: License
+## 👤 Author & Maintainer
 
-This project is licensed under the **MIT License** - see the [LICENSE](LICENSE) file for details.
+**Tayyab Masood**
+- GitHub: [@tayyabmasood911](https://github.com/tayyabmasood911)
+- LinkedIn: [Tayyab Masood](https://www.linkedin.com/in/tayyabmasood911)
+- Portfolio Showcase: [cloud-devops-portfolio](https://github.com/tayyabmasood911/cloud-devops-portfolio)
+
+---
+
+## 📄 License
+
+This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.

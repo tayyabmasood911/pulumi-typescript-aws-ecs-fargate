@@ -1,0 +1,12 @@
+config:
+  aws:region: us-east-1
+  pulumi-aws-ecs-fargate:environment: dev
+  pulumi-aws-ecs-fargate:containerImage: nginx:alpine
+  pulumi-aws-ecs-fargate:containerPort: 8080
+  pulumi-aws-ecs-fargate:cpu: 512
+  pulumi-aws-ecs-fargate:memory: 1024
+  pulumi-aws-ecs-fargate:desiredCount: 2
+  pulumi-aws-ecs-fargate:minCapacity: 2
+  pulumi-aws-ecs-fargate:maxCapacity: 10
+  pulumi-aws-ecs-fargate:targetCpuUtilization: 70
+  pulumi-aws-ecs-fargate:targetMemoryUtilization: 70

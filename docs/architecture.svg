@@ -1,0 +1,169 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 720" width="1200" height="720" style="background:#ffffff; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;">
+  <defs>
+    <filter id="shadow" x="-3%" y="-3%" width="106%" height="108%" filterUnits="userSpaceOnUse">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#0f172a" flood-opacity="0.06" />
+    </filter>
+    <linearGradient id="pulumiGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#8b5cf6" />
+      <stop offset="100%" stop-color="#6d28d9" />
+    </linearGradient>
+    <linearGradient id="awsGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f97316" />
+      <stop offset="100%" stop-color="#ea580c" />
+    </linearGradient>
+    <linearGradient id="blueGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0284c7" />
+      <stop offset="100%" stop-color="#0369a1" />
+    </linearGradient>
+  </defs>
+
+  <!-- Background -->
+  <rect width="1200" height="720" fill="#ffffff" />
+  <rect x="0" y="0" width="1200" height="720" fill="none" stroke="#e2e8f0" stroke-width="2" />
+
+  <!-- Subdued Grid -->
+  <g opacity="0.25">
+    <path d="M0 60 H1200 M0 120 H1200 M0 180 H1200 M0 240 H1200 M0 300 H1200 M0 360 H1200 M0 420 H1200 M0 480 H1200 M0 540 H1200 M0 600 H1200 M0 660 H1200" stroke="#f1f5f9" stroke-width="1" />
+    <path d="M100 0 V720 M200 0 V720 M300 0 V720 M400 0 V720 M500 0 V720 M600 0 V720 M700 0 V720 M800 0 V720 M900 0 V720 M1000 0 V720 M1100 0 V720" stroke="#f1f5f9" stroke-width="1" />
+  </g>
+
+  <!-- Header -->
+  <rect x="40" y="24" width="1120" height="68" rx="10" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.5" />
+  <text x="65" y="56" font-size="20" font-weight="700" fill="#0f172a">Pulumi TypeScript • AWS ECS Fargate Enterprise Microservice</text>
+  <text x="65" y="78" font-size="12" font-weight="500" fill="#64748b">Serverless Containers • Multi-AZ ALB • Least-Privilege IAM • Target Tracking Autoscaling • CloudWatch Insights</text>
+
+  <rect x="1000" y="42" width="140" height="32" rx="6" fill="#f5f3ff" stroke="#8b5cf6" stroke-width="1.2" />
+  <circle cx="1015" cy="58" r="5" fill="#8b5cf6" />
+  <text x="1027" y="62" font-size="11" font-weight="600" fill="#6d28d9">Pulumi IaC Stack</text>
+
+  <!-- AWS VPC Boundary -->
+  <g filter="url(#shadow)">
+    <rect x="40" y="112" width="1120" height="526" rx="14" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.8" />
+    <path d="M40 112 h1120 v42 H40 z" fill="#f8fafc" rx="14" />
+    <rect x="40" y="144" width="1120" height="10" fill="#f8fafc" />
+    <line x1="40" y1="154" x2="1160" y2="154" stroke="#e2e8f0" stroke-width="1.5" />
+    <text x="65" y="139" font-size="15" font-weight="700" fill="#1e293b">AWS Production VPC (10.0.0.0/16) • Multi-AZ Architecture</text>
+    <rect x="990" y="122" width="150" height="24" rx="4" fill="#eff6ff" stroke="#3b82f6" stroke-width="1" />
+    <text x="1002" y="138" font-size="11" font-weight="600" fill="#1d4ed8">AZs: us-east-1a, 1b, 1c</text>
+  </g>
+
+  <!-- Zone 1: Internet & Ingress -->
+  <rect x="65" y="176" width="220" height="438" rx="10" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.2" />
+  <text x="80" y="202" font-size="13" font-weight="700" fill="#0f172a">Public Ingress Tier</text>
+  <text x="80" y="218" font-size="10" fill="#64748b">Public Subnets (10.0.1.0/24, 2.0/24)</text>
+
+  <rect x="80" y="234" width="190" height="90" rx="8" fill="#ffffff" stroke="#0284c7" stroke-width="1.5" />
+  <rect x="92" y="248" width="60" height="22" rx="4" fill="url(#blueGrad)" />
+  <text x="98" y="263" font-size="10" font-weight="700" fill="#ffffff">ALB</text>
+  <text x="160" y="263" font-size="11" font-weight="700" fill="#0f172a">App Load Balancer</text>
+  <text x="92" y="288" font-size="10" fill="#475569">• HTTPS :443 Listener</text>
+  <text x="92" y="304" font-size="10" fill="#475569">• ACM Managed TLS Cert</text>
+  <text x="92" y="318" font-size="10" fill="#475569">• HTTP -> HTTPS Redirect</text>
+
+  <rect x="80" y="340" width="190" height="74" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2" />
+  <text x="92" y="360" font-size="11" font-weight="700" fill="#0f172a">ALB Security Group</text>
+  <text x="92" y="378" font-size="10" fill="#16a34a">Inbound: 0.0.0.0/0:443</text>
+  <text x="92" y="396" font-size="10" fill="#dc2626">Outbound: To Task SG Only</text>
+
+  <rect x="80" y="430" width="190" height="84" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2" />
+  <text x="92" y="450" font-size="11" font-weight="700" fill="#0f172a">NAT Gateways (x3)</text>
+  <text x="92" y="468" font-size="10" fill="#475569">Dedicated Elastic IPs</text>
+  <text x="92" y="486" font-size="10" fill="#475569">Multi-AZ Egress for Tasks</text>
+  <text x="92" y="502" font-size="10" fill="#16a34a">Zero Inbound to Private Subnets</text>
+
+  <!-- Ingress to ECS Arrow -->
+  <line x1="285" y1="280" x2="330" y2="280" stroke="#0284c7" stroke-width="3" />
+
+  <!-- Zone 2: ECS Fargate Private Workload Tier -->
+  <rect x="330" y="176" width="530" height="438" rx="10" fill="#ffffff" stroke="#8b5cf6" stroke-width="1.5" />
+  <path d="M330 176 h530 v36 H330 z" fill="#f5f3ff" rx="10" />
+  <text x="350" y="200" font-size="14" font-weight="700" fill="#5b21b6">ECS Fargate Cluster • Private Subnets (10.0.10.0/24, 20.0/24, 30.0/24)</text>
+
+  <!-- Fargate Tasks Layout across AZs -->
+  <rect x="350" y="226" width="490" height="154" rx="8" fill="#faf5ff" stroke="#d8b4fe" stroke-width="1.2" />
+  <text x="365" y="248" font-size="12" font-weight="700" fill="#581c87">Fargate Service Tasks (Min: 2 • Desired: 3 • Max: 10)</text>
+
+  <!-- Task Box 1 -->
+  <rect x="365" y="260" width="150" height="106" rx="6" fill="#ffffff" stroke="#8b5cf6" stroke-width="1" />
+  <text x="375" y="280" font-size="11" font-weight="700" fill="#0f172a">Task Instance 1</text>
+  <text x="375" y="296" font-size="10" fill="#64748b">Subnet: us-east-1a</text>
+  <text x="375" y="312" font-size="10" fill="#0284c7">CPU: 512 | RAM: 1GB</text>
+  <text x="375" y="328" font-size="10" fill="#16a34a">Health: 200 OK</text>
+  <text x="375" y="344" font-size="9" fill="#9333ea">Non-root: UID 10001</text>
+
+  <!-- Task Box 2 -->
+  <rect x="535" y="260" width="150" height="106" rx="6" fill="#ffffff" stroke="#8b5cf6" stroke-width="1" />
+  <text x="545" y="280" font-size="11" font-weight="700" fill="#0f172a">Task Instance 2</text>
+  <text x="545" y="296" font-size="10" fill="#64748b">Subnet: us-east-1b</text>
+  <text x="545" y="312" font-size="10" fill="#0284c7">CPU: 512 | RAM: 1GB</text>
+  <text x="545" y="328" font-size="10" fill="#16a34a">Health: 200 OK</text>
+  <text x="545" y="344" font-size="9" fill="#9333ea">Non-root: UID 10001</text>
+
+  <!-- Task Box 3 -->
+  <rect x="700" y="260" width="130" height="106" rx="6" fill="#ffffff" stroke="#8b5cf6" stroke-width="1" />
+  <text x="708" y="280" font-size="11" font-weight="700" fill="#0f172a">Task Instance 3</text>
+  <text x="708" y="296" font-size="10" fill="#64748b">Subnet: us-east-1c</text>
+  <text x="708" y="312" font-size="10" fill="#0284c7">CPU: 512 | RAM: 1GB</text>
+  <text x="708" y="328" font-size="10" fill="#16a34a">Health: 200 OK</text>
+  <text x="708" y="344" font-size="9" fill="#9333ea">Non-root: UID 10001</text>
+
+  <!-- Target Tracking Autoscaling Card -->
+  <rect x="350" y="396" width="490" height="100" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2" />
+  <text x="365" y="420" font-size="12" font-weight="700" fill="#0f172a">Target Tracking Auto-Scaling Policies</text>
+  <rect x="365" y="432" width="225" height="50" rx="4" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1" />
+  <text x="375" y="452" font-size="11" font-weight="600" fill="#1e293b">ECSServiceAverageCPUUtilization</text>
+  <text x="375" y="468" font-size="10" fill="#2563eb">Target: 70% • Scale-in cooldown: 300s</text>
+
+  <rect x="605" y="432" width="225" height="50" rx="4" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1" />
+  <text x="615" y="452" font-size="11" font-weight="600" fill="#1e293b">ECSServiceAverageMemoryUtilization</text>
+  <text x="615" y="468" font-size="10" fill="#2563eb">Target: 70% • Scale-out cooldown: 60s</text>
+
+  <!-- Security Chaining & Network Policy -->
+  <rect x="350" y="510" width="490" height="88" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1" />
+  <text x="365" y="532" font-size="11" font-weight="700" fill="#0f172a">Zero-Trust Security Group Chaining</text>
+  <text x="365" y="550" font-size="10" fill="#475569">• Inbound: Port 8080 ONLY from ALB Security Group ID (No IP CIDR exposure)</text>
+  <text x="365" y="566" font-size="10" fill="#475569">• Outbound: 443 to AWS Services via NAT Gateway / VPC Interface Endpoints</text>
+  <text x="365" y="582" font-size="10" fill="#16a34a">• Read-Only Root Filesystem: Enabled (Writable /tmp ephemeral mount)</text>
+
+
+  <!-- Zone 3: Supporting Services (Right Side) -->
+  <rect x="880" y="176" width="260" height="438" rx="10" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.2" />
+  <text x="898" y="202" font-size="13" font-weight="700" fill="#0f172a">Control &amp; Telemetry</text>
+  <text x="898" y="218" font-size="10" fill="#64748b">AWS Managed Governance</text>
+
+  <!-- CloudWatch Logs & Container Insights -->
+  <rect x="898" y="234" width="224" height="80" rx="6" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2" />
+  <text x="910" y="256" font-size="11" font-weight="700" fill="#0f172a">CloudWatch Insights</text>
+  <text x="910" y="274" font-size="10" fill="#475569">• /ecs/production-microservice</text>
+  <text x="910" y="290" font-size="10" fill="#475569">• 30-day Retention + KMS Key</text>
+  <text x="910" y="304" font-size="10" fill="#2563eb">• Container Insights Enabled</text>
+
+  <!-- IAM Roles -->
+  <rect x="898" y="326" width="224" height="96" rx="6" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2" />
+  <text x="910" y="348" font-size="11" font-weight="700" fill="#0f172a">IAM Least Privilege</text>
+  <text x="910" y="366" font-size="10" fill="#475569">1. Task Execution Role:</text>
+  <text x="920" y="380" font-size="9" fill="#64748b">ECR pull, CloudWatch logs, Secrets</text>
+  <text x="910" y="396" font-size="10" fill="#475569">2. App Task Role:</text>
+  <text x="920" y="410" font-size="9" fill="#64748b">Specific S3 / DynamoDB permissions</text>
+
+  <!-- ECR & Secrets -->
+  <rect x="898" y="434" width="224" height="80" rx="6" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2" />
+  <text x="910" y="456" font-size="11" font-weight="700" fill="#0f172a">AWS Secrets Manager</text>
+  <text x="910" y="474" font-size="10" fill="#475569">• Encrypted ENV injection</text>
+  <text x="910" y="490" font-size="10" fill="#475569">• Auto-rotated DB credentials</text>
+  <text x="910" y="504" font-size="10" fill="#16a34a">• In-memory decryption only</text>
+
+  <!-- Pulumi Engine Pill -->
+  <rect x="898" y="526" width="224" height="72" rx="6" fill="#f5f3ff" stroke="#8b5cf6" stroke-width="1.2" />
+  <text x="910" y="548" font-size="11" font-weight="700" fill="#6d28d9">Pulumi TypeScript Engine</text>
+  <text x="910" y="566" font-size="10" fill="#475569">Type-safe configuration</text>
+  <text x="910" y="582" font-size="10" fill="#475569">Zero drift, deterministic deploy</text>
+
+  <!-- Footer Specs -->
+  <rect x="40" y="652" width="1120" height="46" rx="8" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.2" />
+  <text x="60" y="680" font-size="12" font-weight="700" fill="#0f172a">Stack Specifications:</text>
+  <text x="210" y="680" font-size="12" fill="#475569">Pulumi TypeScript &gt;= 3.0.0</text>
+  <text x="390" y="680" font-size="12" fill="#475569">• 3 AZ Multi-Zone Redundancy</text>
+  <text x="610" y="680" font-size="12" fill="#475569">• Dual Autoscaling Rules (CPU/RAM)</text>
+  <text x="880" y="680" font-size="12" fill="#475569">• Automated Rolling Zero-Downtime</text>
+</svg>
