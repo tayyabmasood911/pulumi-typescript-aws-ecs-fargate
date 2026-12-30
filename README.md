@@ -2,7 +2,6 @@
 
 <div align="center">
 
-[![Status](https://img.shields.io/badge/status-production--ready-brightgreen?style=for-the-badge&logo=git)]()
 [![Domain](https://img.shields.io/badge/domain-Serverless--Containers--%26--IaC-blueviolet?style=for-the-badge)]()
 [![Pulumi](https://img.shields.io/badge/Pulumi-TypeScript-8b5cf6?style=for-the-badge&logo=pulumi)](https://www.pulumi.com)
 [![AWS ECS Fargate](https://img.shields.io/badge/AWS-ECS%20Fargate-FF9900?style=for-the-badge&logo=amazon-aws)](https://aws.amazon.com/fargate/)
