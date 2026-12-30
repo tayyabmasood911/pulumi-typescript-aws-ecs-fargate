@@ -5,8 +5,8 @@
   "main": "index.ts",
   "scripts": {
     "build": "tsc",
-    "lint": "echo '[OK] Lint complete'",
-    "test": "pytest tests/test_validation.py"
+    "lint": "tsc --noEmit",
+    "test": "pytest -v tests/test_validation.py"
   },
   "author": "Tayyab Masood <tayyabmasood911@gmail.com>",
   "license": "MIT",

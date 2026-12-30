@@ -60,11 +60,10 @@ pulumi-typescript-aws-ecs-fargate/
 │   └── production.env.example     # Configuration environment template
 ├── docs/
 │   └── architecture.svg           # High-clarity vector architecture visual (White theme)
-├── scripts/
-│   └── healthcheck.sh             # Runtime healthcheck automation
 ├── tests/
 │   └── test_validation.py         # Automated pytest test validation suite
 ├── .gitattributes                 # Git line endings and linguist configurations
+├── .gitignore                     # Ignore node_modules, build outputs, and stack files
 ├── LICENSE                        # MIT License
 ├── Makefile                       # Developer lifecycle command targets
 ├── Pulumi.yaml                    # Pulumi project metadata definition
@@ -97,7 +96,8 @@ cd pulumi-typescript-aws-ecs-fargate
 
 ### Step 2: Install Node Dependencies
 ```bash
-npm install
+npm ci
+npx tsc --noEmit
 ```
 
 ### Step 3: Initialize Stack
@@ -152,10 +152,9 @@ make test
 pytest tests/test_validation.py -v
 ```
 
-### Healthcheck Script
-Verify environment readiness:
+For TypeScript type-checking:
 ```bash
-bash scripts/healthcheck.sh
+make lint
 ```
 
 ---

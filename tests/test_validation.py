@@ -1,6 +1,7 @@
 import os
 import unittest
 
+
 class TestComponentIntegrity(unittest.TestCase):
     def test_readme_exists(self):
         self.assertTrue(os.path.exists("README.md"), "README.md must be present")
@@ -11,8 +12,8 @@ class TestComponentIntegrity(unittest.TestCase):
     def test_ci_workflow_exists(self):
         self.assertTrue(os.path.exists(".github/workflows/ci.yml"), "CI workflow must be present")
 
-    def test_healthcheck_script_exists(self):
-        self.assertTrue(os.path.exists("scripts/healthcheck.sh"), "Healthcheck script must be present")
+    def test_package_lock_exists(self):
+        self.assertTrue(os.path.exists("package-lock.json"), "package-lock.json must be present")
 
     def test_environment_template_exists(self):
         self.assertTrue(os.path.exists("config/production.env.example"), "Env template must be present")
@@ -31,11 +32,12 @@ class TestComponentIntegrity(unittest.TestCase):
             self.assertIn("<svg", content, "Valid SVG root element required")
 
     def test_pulumi_typescript_manifests(self):
-        manifests = ["package.json", "tsconfig.json", "Pulumi.yaml", "index.ts", "service.ts", "config.ts"]
+        manifests = ["package.json", "package-lock.json", "tsconfig.json", "Pulumi.yaml", "index.ts", "service.ts", "config.ts"]
         for m in manifests:
             self.assertTrue(os.path.exists(m), f"Manifest {m} must be present")
             with open(m, "r", encoding="utf-8") as f:
                 self.assertGreater(len(f.read().strip()), 0, f"Manifest {m} must not be empty")
+
 
 if __name__ == "__main__":
     unittest.main()

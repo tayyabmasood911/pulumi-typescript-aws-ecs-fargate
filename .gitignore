@@ -1,0 +1,8 @@
+node_modules/
+bin/
+.env
+Pulumi.*.yaml
+!Pulumi.dev.yaml.example
+__pycache__/
+*.py[cod]
+.pytest_cache/
